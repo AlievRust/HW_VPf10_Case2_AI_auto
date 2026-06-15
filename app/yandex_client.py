@@ -3,6 +3,8 @@ from __future__ import annotations
 import base64
 import logging
 
+from openai import BadRequestError
+
 from app.config import Settings
 from app.models import SiteBrief
 from app.parsing import extract_json_payload
@@ -37,6 +39,21 @@ class YandexContentClient:
 
     def generate_layout_image(self, brief: SiteBrief) -> bytes:
         prompt = self._compose_image_prompt(brief)
+        try:
+            return self._generate_image(prompt)
+        except BadRequestError as exc:
+            logger.warning(
+                "Alice Art отклонила детализированный prompt, пробую более нейтральный вариант: %s",
+                exc,
+            )
+            fallback_prompt = self._compose_fallback_image_prompt(brief)
+            try:
+                return self._generate_image(fallback_prompt)
+            except BadRequestError as fallback_exc:
+                logger.exception("Alice Art отклонила и запасной prompt")
+                raise RuntimeError("Alice Art не смогла сгенерировать изображение") from fallback_exc
+
+    def _generate_image(self, prompt: str) -> bytes:
         response = self._client.images.generate(
             model=f"art://{self._settings.yandex_cloud_folder}/{self._settings.yandex_cloud_model_art}",
             prompt=prompt,
@@ -62,5 +79,18 @@ class YandexContentClient:
                 brief.compose_art_prompt(),
                 "JSON для ориентира:",
                 brief.as_json_text(),
+            ]
+        )
+
+    def _compose_fallback_image_prompt(self, brief: SiteBrief) -> str:
+        return "\n\n".join(
+            [
+                "Create a clean premium website hero mockup for a commercial landing page.",
+                "Use a neutral, broadly appealing visual theme with modern layout and soft lighting.",
+                "Avoid controversial, medical, adult, violent, or otherwise sensitive imagery.",
+                "No logos, no readable body text, no watermarks, no clutter.",
+                f"Business direction: {brief.business_direction or 'general business'}.",
+                f"Visual style: {brief.visual_style or 'modern minimal'}.",
+                f"Tone: {brief.tone_of_voice or 'professional'}.",
             ]
         )

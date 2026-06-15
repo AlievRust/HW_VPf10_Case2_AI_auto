@@ -51,4 +51,4 @@ def build_report_html(context: ReportContext, template_text: str) -> str:
 def render_pdf_bytes(html_text: str) -> bytes:
     from weasyprint import HTML
 
-    return HTML(string=html_text, base_url=str(Path.cwd())).write_pdf()
+    return HTML(string=html_text, base_url=str(Path.cwd())).write_pdf(full_fonts=True)
