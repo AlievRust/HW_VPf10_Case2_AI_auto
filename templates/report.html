@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 15mm 18mm 15mm;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+      line-height: 1.45;
+      margin: 0;
+      background: #f7f7f3;
+    }
+
+    .page {
+      background: #ffffff;
+      border: 1px solid #d7d7d0;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+    }
+
+    .meta {
+      color: #6b7280;
+      font-size: 12px;
+    }
+
+    .section {
+      margin-top: 18px;
+    }
+
+    .section h2 {
+      font-size: 15px;
+      margin: 0 0 8px 0;
+      color: #111827;
+    }
+
+    .card {
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .value {
+      white-space: pre-wrap;
+      font-size: 13px;
+    }
+
+    .layout {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .layout .image {
+      width: 38%;
+    }
+
+    .layout .details {
+      width: 62%;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topline">
+      <div>
+        <h1>Отчет по диалогу менеджера и клиента</h1>
+        <div class="meta">Файл: ${source_file_name}</div>
+        <div class="meta">Дата обработки: ${generated_at}</div>
+      </div>
+      <div class="meta">Alice AI + Alice Art</div>
+    </div>
+
+    <div class="section">
+      <h2>Краткое резюме</h2>
+      <div class="card">
+        <div class="value">${project_summary}</div>
+      </div>
+    </div>
+
+    <div class="section layout">
+      <div class="details">
+        <div class="card">
+          <span class="label">Сфера бизнеса</span>
+          <div class="value">${business_direction}</div>
+        </div>
+        <div class="card">
+          <span class="label">Цель сайта</span>
+          <div class="value">${site_goal}</div>
+        </div>
+        <div class="card">
+          <span class="label">Целевая аудитория</span>
+          <div class="value">${target_audience}</div>
+        </div>
+        <div class="card">
+          <span class="label">Тон коммуникации</span>
+          <div class="value">${tone_of_voice}</div>
+        </div>
+        <div class="card">
+          <span class="label">Визуальный стиль</span>
+          <div class="value">${visual_style}</div>
+        </div>
+      </div>
+      <div class="image">
+        <div class="card">
+          <span class="label">Макет стартовой страницы</span>
+          <img src="${image_data_uri}" alt="Макет">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Ключевые сообщения</h2>
+      <div class="card">
+        <div class="value">${key_messages}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Блоки страницы</h2>
+      <div class="card">
+        <div class="value">${content_blocks}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>CTA и ограничения</h2>
+      <div class="card">
+        <span class="label">Основной CTA</span>
+        <div class="value">${cta}</div>
+      </div>
+      <div class="card">
+        <span class="label">Ограничения</span>
+        <div class="value">${design_constraints}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Prompt для Alice Art</h2>
+      <div class="card">
+        <div class="value">${art_prompt}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Структурированный JSON</h2>
+      <pre>${json_pretty}</pre>
+    </div>
+  </div>
+</body>
+</html>
